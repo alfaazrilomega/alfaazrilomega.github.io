@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bernald | 3D Creative Developer Portfolio</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        darkBg: '#0D1117',
+                        electricBlue: '#58A6FF',
+                        emeraldGreen: '#7EE7AC',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS Styles -->
+    <style>
+        body {
+            background-color: #0D1117;
+            margin: 0;
+            overflow-x: hidden;
+        }
+        
+        /* Neon text glowing effects */
+        .neon-text-blue {
+            text-shadow: 0 0 10px rgba(88, 166, 255, 0.6),
+                         0 0 20px rgba(88, 166, 255, 0.3),
+                         0 0 40px rgba(88, 166, 255, 0.1);
+        }
+        
+        .neon-text-green {
+            text-shadow: 0 0 10px rgba(126, 231, 172, 0.6),
+                         0 0 20px rgba(126, 231, 172, 0.3),
+                         0 0 40px rgba(126, 231, 172, 0.1);
+        }
+        
+        /* Premium dark glassmorphism cards */
+        .glass-card {
+            background: rgba(22, 27, 34, 0.55);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(48, 54, 61, 0.5);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .glass-card:hover {
+            border-color: rgba(88, 166, 255, 0.45);
+            box-shadow: 0 12px 40px -10px rgba(88, 166, 255, 0.2);
+            transform: translateY(-6px);
+        }
+        
+        .glass-card-green:hover {
+            border-color: rgba(126, 231, 172, 0.45);
+            box-shadow: 0 12px 40px -10px rgba(126, 231, 172, 0.2);
+            transform: translateY(-6px);
+        }
+        
+        /* Hide scrollbars but preserve functionality */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0D1117;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #21262d;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #30363d;
+        }
+
+        /* Pulsing core animation */
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 0.9; }
+            50% { opacity: 0.6; }
+        }
+        .animate-pulse-slow {
+            animation: pulse-slow 3s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="text-slate-300 font-sans selection:bg-[#58A6FF]/30 selection:text-white">
+
+    <!-- Loader Overlay -->
+    <div id="loader" class="fixed inset-0 bg-[#0D1117] z-50 flex flex-col justify-center items-center space-y-4 transition-opacity duration-700">
+        <div class="relative w-20 h-20">
+            <!-- Glowing outer ring -->
+            <div class="absolute inset-0 border-4 border-[#58A6FF]/20 rounded-full"></div>
+            <!-- Spinning inner ring -->
+            <div class="absolute inset-0 border-4 border-[#58A6FF] border-t-transparent rounded-full animate-spin"></div>
+        </div>
+        <div class="text-center space-y-1">
+            <h3 class="text-white font-display font-semibold tracking-widest text-sm uppercase">Initializing 3D Environment</h3>
+            <p class="text-slate-500 text-xs font-light">Loading assets and compiling shaders...</p>
+        </div>
+    </div>
+
+    <!-- 3D Canvas Container -->
+    <div id="canvas-container" class="fixed inset-0 z-0 pointer-events-none"></div>
+
+    <!-- Scrollable Layout Content -->
+    <div id="scroll-container" class="relative z-10 w-full min-h-screen">
+        
+        <!-- Navigation Header -->
+        <header class="fixed top-0 left-0 w-full z-40 px-6 py-4 flex justify-between items-center bg-[#0D1117]/40 backdrop-blur-md border-b border-slate-800/40">
+            <a href="#" onclick="smoothScroll(event, '#hero')" class="font-display font-bold text-lg tracking-wider text-white hover:text-[#58A6FF] transition-colors">
+                B<span class="text-[#7EE7AC]">.</span>
+            </a>
+            <nav class="flex space-x-6 text-sm font-semibold tracking-wide">
+                <a href="#skills" onclick="smoothScroll(event, '#skills')" class="text-slate-400 hover:text-white transition-colors">Skills</a>
+                <a href="#projects" onclick="smoothScroll(event, '#projects')" class="text-slate-400 hover:text-white transition-colors">Projects</a>
+                <a href="#contact" onclick="smoothScroll(event, '#contact')" class="text-slate-400 hover:text-white transition-colors">Contact</a>
+            </nav>
+        </header>
+
+        <!-- Hero Section -->
+        <section id="hero" class="min-h-screen flex flex-col justify-center items-center text-center px-4 relative">
+            <div class="space-y-6 max-w-3xl flex flex-col items-center select-none">
+                <h1 class="text-6xl md:text-9xl font-black tracking-widest text-white uppercase neon-text-blue font-display animate-pulse-slow">
+                    BERNALD
+                </h1>
+                <p class="text-lg md:text-2xl text-slate-400 font-light max-w-xl text-center font-display">
+                    Creative Developer &amp; 3D Interactive Specialist
+                </p>
+                <div class="pt-4">
+                    <a href="#skills" onclick="smoothScroll(event, '#skills')" class="px-8 py-3.5 rounded-full bg-gradient-to-r from-[#58A6FF] to-[#7EE7AC] text-[#0D1117] font-semibold text-lg hover:shadow-[0_0_25px_rgba(88,166,255,0.7)] hover:scale-105 transition-all duration-300 transform inline-block cursor-pointer">
+                        Explore My Work
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Floating Scroll Indicator -->
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2 cursor-pointer" onclick="smoothScroll(event, '#skills')">
+                <span class="text-[10px] tracking-widest text-slate-500 uppercase font-display font-semibold">Scroll Down</span>
+                <div class="w-6 h-10 border-2 border-slate-700 rounded-full flex justify-center p-1">
+                    <div class="w-1.5 h-3 bg-[#7EE7AC] rounded-full animate-bounce"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="min-h-screen flex flex-col justify-center items-center py-28 px-6 relative">
+            <div class="max-w-5xl w-full">
+                <h2 class="text-4xl md:text-5xl font-extrabold text-white text-center mb-16 font-display neon-text-green tracking-wide">
+                    Technical Arsenal
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Frontend Card -->
+                    <div class="glass-card rounded-2xl p-8 flex flex-col space-y-6 group">
+                        <div class="flex items-center gap-3">
+                            <div class="p-3 rounded-lg bg-[#58A6FF]/10 text-[#58A6FF]">
+                                <i data-lucide="layout-template" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white font-display">Frontend</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5">
+                            <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0D1117]/80 border border-slate-800 text-slate-300 group-hover:border-[#58A6FF]/30 transition-colors">Three.js</span>
+                            <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0D1117]/80 border border-slate-800 text-slate-300 group-hover:border-[#58A6FF]/30 transition-colors">React</span>
+                            <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0D1117]/80 border border-slate-800 text-slate-300 group-hover:border-[#58A6FF]/30 transition-colors">Next.js</span>
+                            <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0D1117]/80 border border-slate-800 text-slate-300 group-hover:border-[#58A6FF]/30 transition-colors">GSAP</span>
+                            <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0D1117]/80 border border-slate-800 text-slate-300 group-hover:border-[#58A6FF]/30 transition-colors">TypeScript</span>
+                            <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0D1117]/80 border border-slate-800 text-slate-300 group-hover:border-[#58A6FF]/30 transition-colors">Tailwind CSS</span>
+                        </div>
+                    </div>
+
+                    <!-- Backend Card -->
+                    <div class="glass-card rounded-2xl p-8 flex flex-col space-y-6 group glass-card-green">
+                        <div class="flex items-center gap-3">
+                            <div class="p-3 rounded-lg bg-[#7EE7AC]/10 text-[#7EE7AC]">
+                                <i data-lucide="database" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white font-display">Backend</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5">
+                            <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0D1117]/80 border border-slate-800 text-slate-300 group-hover:border-[#7EE7AC]/30 transition-colors">Node.js</span>
+                            <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0D1117]/80 border border-slate-800 text-slate-300 group-hover:border-[#7EE7AC]/30 transition-colors">Supabase</span>
+                            <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0D1117]/80 border border-slate-800 text-slate-300 group-hover:border-[#7EE7AC]/30 transition-colors">Prisma</span>
+                            <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0D1117]/80 border border-slate-800 text-slate-300 group-hover:border-[#7EE7AC]/30 transition-colors">PostgreSQL</span>
+                            <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0D1117]/80 border border-slate-800 text-slate-300 group-hover:border-[#7EE7AC]/30 transition-colors">PHP</span>
+                        </div>
+                    </div>
+
+                    <!-- Tools Card -->
+                    <div class="glass-card rounded-2xl p-8 flex flex-col space-y-6 group">
+                        <div class="flex items-center gap-3">
+                            <div class="p-3 rounded-lg bg-slate-400/10 text-slate-400">
+                                <i data-lucide="cpu" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white font-display">Tools &amp; Infra</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5">
+                            <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0D1117]/80 border border-slate-800 text-slate-300 group-hover:border-slate-400/30 transition-colors">Git</span>
+                            <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0D1117]/80 border border-slate-800 text-slate-300 group-hover:border-slate-400/30 transition-colors">Docker</span>
+                            <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0D1117]/80 border border-slate-800 text-slate-300 group-hover:border-slate-400/30 transition-colors">Figma</span>
+                            <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0D1117]/80 border border-slate-800 text-slate-300 group-hover:border-slate-400/30 transition-colors">GitHub Actions</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="min-h-screen flex flex-col justify-center items-center py-28 px-6 relative">
+            <div class="max-w-4xl w-full">
+                <h2 class="text-4xl md:text-5xl font-extrabold text-white text-center mb-16 font-display neon-text-blue tracking-wide">
+                    Featured Work
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Project 1: LockIn -->
+                    <div class="glass-card rounded-2xl p-8 flex flex-col justify-between space-y-6 group">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold tracking-widest text-[#58A6FF] uppercase font-display">Featured SaaS</span>
+                                <div class="text-slate-500 group-hover:text-[#58A6FF] transition-colors">
+                                    <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+                                </div>
+                            </div>
+                            <h3 class="text-3xl font-extrabold text-white font-display">LockIn</h3>
+                            <p class="text-slate-400 leading-relaxed text-sm">
+                                A premium productivity workspace combining Startup-grade aesthetics with zero-latency performance. Features document editors, custom databases, and real-time task calendars.
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-2">
+                                <span class="px-2.5 py-1 rounded bg-[#0D1117] text-xs font-semibold text-slate-400 border border-slate-800">Next.js 16</span>
+                                <span class="px-2.5 py-1 rounded bg-[#0D1117] text-xs font-semibold text-slate-400 border border-slate-800">Supabase</span>
+                                <span class="px-2.5 py-1 rounded bg-[#0D1117] text-xs font-semibold text-slate-400 border border-slate-800">Prisma</span>
+                                <span class="px-2.5 py-1 rounded bg-[#0D1117] text-xs font-semibold text-slate-400 border border-slate-800">Slate.js</span>
+                            </div>
+                        </div>
+                        <a href="https://lockin-hb79.vercel.app" target="_blank" class="w-full text-center py-3 rounded-lg bg-[#58A6FF]/10 text-[#58A6FF] hover:bg-[#58A6FF] hover:text-[#0D1117] font-semibold transition-all duration-300 mt-4 block">
+                            Launch Application
+                        </a>
+                    </div>
+
+                    <!-- Project 2: Portfolio 3D -->
+                    <div class="glass-card rounded-2xl p-8 flex flex-col justify-between space-y-6 group glass-card-green">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold tracking-widest text-[#7EE7AC] uppercase font-display">WebGL CV</span>
+                                <div class="text-slate-500 group-hover:text-[#7EE7AC] transition-colors">
+                                    <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+                                </div>
+                            </div>
+                            <h3 class="text-3xl font-extrabold text-white font-display">Portfolio 3D</h3>
+                            <p class="text-slate-400 leading-relaxed text-sm">
+                                Interactive 3D model customizers and resume showcase utilizing advanced WebGL rendering and physics matrices. Fully immersive visual environment with high INP.
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-2">
+                                <span class="px-2.5 py-1 rounded bg-[#0D1117] text-xs font-semibold text-slate-400 border border-slate-800">Three.js</span>
+                                <span class="px-2.5 py-1 rounded bg-[#0D1117] text-xs font-semibold text-slate-400 border border-slate-800">GSAP</span>
+                                <span class="px-2.5 py-1 rounded bg-[#0D1117] text-xs font-semibold text-slate-400 border border-slate-800">HTML5 Canvas</span>
+                                <span class="px-2.5 py-1 rounded bg-[#0D1117] text-xs font-semibold text-slate-400 border border-slate-800">CSS GPU</span>
+                            </div>
+                        </div>
+                        <a href="https://cv-3-d-models.vercel.app/" target="_blank" class="w-full text-center py-3 rounded-lg bg-[#7EE7AC]/10 text-[#7EE7AC] hover:bg-[#7EE7AC] hover:text-[#0D1117] font-semibold transition-all duration-300 mt-4 block">
+                            View Live Showcase
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="min-h-screen flex flex-col justify-center items-center py-28 px-6 relative">
+            <div class="max-w-2xl w-full text-center space-y-8 z-10">
+                <h2 class="text-4xl md:text-5xl font-extrabold text-white font-display neon-text-green tracking-wide">
+                    Get In Touch
+                </h2>
+                <p class="text-slate-400 max-w-lg mx-auto leading-relaxed">
+                    I am currently open to new opportunities, contract work, and collaboration in building premium 3D experiences. Reach out and let's create something extraordinary.
+                </p>
+                
+                <!-- Social Buttons Grid -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-xl mx-auto pt-6">
+                    <!-- GitHub -->
+                    <a href="https://github.com/alfaazrilomega" target="_blank" class="glass-card rounded-xl p-4 flex flex-col items-center space-y-2 hover:scale-105 hover:bg-[#58A6FF]/10 text-white transition-all duration-300 group">
+                        <i data-lucide="github" class="w-6 h-6 text-slate-400 group-hover:text-[#58A6FF] transition-colors"></i>
+                        <span class="text-xs font-semibold tracking-wider font-display">GitHub</span>
+                    </a>
+                    
+                    <!-- LinkedIn -->
+                    <a href="https://linkedin.com" target="_blank" class="glass-card rounded-xl p-4 flex flex-col items-center space-y-2 hover:scale-105 hover:bg-[#7EE7AC]/10 text-white transition-all duration-300 group">
+                        <i data-lucide="linkedin" class="w-6 h-6 text-slate-400 group-hover:text-[#7EE7AC] transition-colors"></i>
+                        <span class="text-xs font-semibold tracking-wider font-display">LinkedIn</span>
+                    </a>
+                    
+                    <!-- Email -->
+                    <a href="mailto:alfaazrilomega@gmail.com" class="glass-card rounded-xl p-4 flex flex-col items-center space-y-2 hover:scale-105 hover:bg-[#58A6FF]/10 text-white transition-all duration-300 group">
+                        <i data-lucide="mail" class="w-6 h-6 text-slate-400 group-hover:text-[#58A6FF] transition-colors"></i>
+                        <span class="text-xs font-semibold tracking-wider font-display">Email</span>
+                    </a>
+                    
+                    <!-- Portfolio -->
+                    <a href="https://cv-3-d-models.vercel.app/" target="_blank" class="glass-card rounded-xl p-4 flex flex-col items-center space-y-2 hover:scale-105 hover:bg-[#7EE7AC]/10 text-white transition-all duration-300 group">
+                        <i data-lucide="briefcase" class="w-6 h-6 text-slate-400 group-hover:text-[#7EE7AC] transition-colors"></i>
+                        <span class="text-xs font-semibold tracking-wider font-display">Portfolio</span>
+                    </a>
+                </div>
+                
+                <div class="pt-16 text-slate-600 text-xs">
+                    &copy; 2026 Bernald. Powered by Three.js &amp; Tailwind CSS.
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- CDN Script Dependencies -->
+    <!-- Three.js (r128) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- GLTFLoader for r128 -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <!-- GSAP Core & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Main Logic Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize Lucide Icons
+            lucide.createIcons();
+
+            // Register GSAP ScrollTrigger
+            gsap.registerPlugin(ScrollTrigger);
+
+            // --- 3D Scene Initialization ---
+            const container = document.getElementById('canvas-container');
+            const scene = new THREE.Scene();
+
+            // Set up camera
+            const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+            
+            // Set up renderer
+            const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            container.appendChild(renderer.domElement);
+
+            // Clock for animations
+            const clock = new THREE.Clock();
+
+            // Global references
+            let model = null;
+            let mixer = null;
+            let particleSystem = null;
+
+            // --- Lighting ---
+            // Subtle ambient light
+            const ambientLight = new THREE.AmbientLight(0x0a0d14, 2.0);
+            scene.add(ambientLight);
+
+            // Electric blue point light (#58A6FF)
+            const bluePointLight = new THREE.PointLight(0x58A6FF, 4.0, 15);
+            bluePointLight.position.set(-3, 3, 3);
+            bluePointLight.castShadow = true;
+            scene.add(bluePointLight);
+
+            // Emerald green rim light (#7EE7AC)
+            const greenSpotLight = new THREE.SpotLight(0x7EE7AC, 6.0, 20, Math.PI / 4, 0.6, 1);
+            greenSpotLight.position.set(3, 4, -4);
+            greenSpotLight.castShadow = true;
+            
+            // Add a target object for spotlight focus
+            const lightTarget = new THREE.Object3D();
+            lightTarget.position.set(0, 1.0, 0);
+            scene.add(lightTarget);
+            greenSpotLight.target = lightTarget;
+            scene.add(greenSpotLight);
+
+            // --- Glowing Particles Nebula ---
+            const particleCount = 1000;
+            const particleGeometry = new THREE.BufferGeometry();
+            const positions = new Float32Array(particleCount * 3);
+            const colors = new Float32Array(particleCount * 3);
+
+            const colorBlue = new THREE.Color('#58A6FF');
+            const colorGreen = new THREE.Color('#7EE7AC');
+
+            for (let i = 0; i < particleCount; i++) {
+                // Cylindrical/spherical distribution around the center
+                const theta = Math.random() * Math.PI * 2;
+                const radius = 2.5 + Math.random() * 8.5; // distance from character
+                const x = Math.cos(theta) * radius;
+                const z = Math.sin(theta) * radius;
+                const y = (Math.random() - 0.5) * 8.0;
+
+                positions[i * 3] = x;
+                positions[i * 3 + 1] = y;
+                positions[i * 3 + 2] = z;
+
+                // Alternate between blue and green particles
+                const particleColor = Math.random() > 0.52 ? colorBlue : colorGreen;
+                colors[i * 3] = particleColor.r;
+                colors[i * 3 + 1] = particleColor.g;
+                colors[i * 3 + 2] = particleColor.b;
+            }
+
+            particleGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            particleGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+            // Generate circular glow texture procedurally
+            function createGlowTexture() {
+                const canvas = document.createElement('canvas');
+                canvas.width = 16;
+                canvas.height = 16;
+                const ctx = canvas.getContext('2d');
+                const gradient = ctx.createRadialGradient(8, 8, 0, 8, 8, 8);
+                gradient.addColorStop(0, 'rgba(255, 255, 255, 1)');
+                gradient.addColorStop(0.2, 'rgba(255, 255, 255, 0.8)');
+                gradient.addColorStop(0.5, 'rgba(255, 255, 255, 0.25)');
+                gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, 16, 16);
+                return new THREE.CanvasTexture(canvas);
+            }
+
+            const pTexture = createGlowTexture();
+            const particleMaterial = new THREE.PointsMaterial({
+                size: 0.16,
+                map: pTexture,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.75,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            });
+
+            particleSystem = new THREE.Points(particleGeometry, particleMaterial);
+            scene.add(particleSystem);
+
+            // --- Adaptive Viewport Layout Config ---
+            function getAdaptiveCamConfig() {
+                const isMobile = window.innerWidth < 768;
+                return {
+                    scrollCam: [
+                        { x: 0, y: 1.2, z: isMobile ? 6.2 : 4.8 }, // Hero
+                        { x: isMobile ? 0 : 1.4, y: isMobile ? 2.3 : 1.5, z: isMobile ? 4.2 : 3.0 }, // Skills
+                        { x: isMobile ? 0 : -1.8, y: isMobile ? 2.2 : 1.0, z: isMobile ? 4.6 : 3.6 }, // Projects
+                        { x: 0, y: 1.3, z: isMobile ? 3.3 : 2.1 } // Contact
+                    ],
+                    scrollTarget: [
+                        { x: 0, y: 1.0, z: 0 },
+                        { x: 0, y: isMobile ? 0.8 : 1.2, z: 0 },
+                        { x: isMobile ? 0 : 0.2, y: isMobile ? 0.6 : 0.8, z: 0 },
+                        { x: 0, y: 1.0, z: 0 }
+                    ]
+                };
+            }
+
+            let config = getAdaptiveCamConfig();
+            
+            // Base vectors GSAP will animate
+            const scrollCam = { x: config.scrollCam[0].x, y: config.scrollCam[0].y, z: config.scrollCam[0].z };
+            const scrollTarget = { x: config.scrollTarget[0].x, y: config.scrollTarget[0].y, z: config.scrollTarget[0].z };
+
+            // Set initial camera positions
+            camera.position.set(scrollCam.x, scrollCam.y, scrollCam.z);
+            camera.lookAt(scrollTarget.x, scrollTarget.y, scrollTarget.z);
+
+            // --- Character Loading / Procedural Fallback ---
+            
+            // Function to build a glowing procedural robot/cyborg
+            function createProceduralCharacter() {
+                const group = new THREE.Group();
+                
+                // Shiny metallic chrome plating material
+                const metalMaterial = new THREE.MeshStandardMaterial({
+                    color: 0x161B22,
+                    metalness: 0.9,
+                    roughness: 0.15
+                });
+
+                // Electric blue glowing emissive joints/visors
+                const glowBlueMat = new THREE.MeshBasicMaterial({ color: 0x58A6FF });
+                const glowGreenMat = new THREE.MeshBasicMaterial({ color: 0x7EE7AC });
+
+                // Torso (Sci-fi core chassis)
+                const torsoGeom = new THREE.CylinderGeometry(0.5, 0.35, 1.4, 16);
+                const torso = new THREE.Mesh(torsoGeom, metalMaterial);
+                torso.position.y = 1.0;
+                torso.castShadow = true;
+                torso.receiveShadow = true;
+                group.add(torso);
+
+                // Spherical chest core (Arc reactor style)
+                const coreGeom = new THREE.SphereGeometry(0.18, 16, 16);
+                const core = new THREE.Mesh(coreGeom, glowBlueMat);
+                core.position.set(0, 1.2, 0.42);
+                group.add(core);
+
+                // Shoulder Pauldrons
+                const pauldronGeom = new THREE.SphereGeometry(0.25, 16, 16);
+                const leftP = new THREE.Mesh(pauldronGeom, metalMaterial);
+                leftP.position.set(-0.75, 1.5, 0);
+                leftP.scale.set(1.2, 0.9, 1.2);
+                group.add(leftP);
+
+                const rightP = leftP.clone();
+                rightP.position.x = 0.75;
+                group.add(rightP);
+
+                // Shoulder joint glow
+                const leftSJoint = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 8), glowGreenMat);
+                leftSJoint.position.set(-0.75, 1.4, 0);
+                group.add(leftSJoint);
+
+                const rightSJoint = leftSJoint.clone();
+                rightSJoint.position.x = 0.75;
+                group.add(rightSJoint);
+
+                // Arms (Subtle hover droid arms)
+                const armGeom = new THREE.CylinderGeometry(0.08, 0.08, 0.6, 8);
+                const leftArm = new THREE.Mesh(armGeom, metalMaterial);
+                leftArm.position.set(-0.75, 1.0, 0.15);
+                leftArm.rotation.x = Math.PI / 8;
+                group.add(leftArm);
+
+                const rightArm = leftArm.clone();
+                rightArm.position.x = 0.75;
+                group.add(rightArm);
+
+                // Head
+                const headGeom = new THREE.SphereGeometry(0.3, 32, 32);
+                const head = new THREE.Mesh(headGeom, metalMaterial);
+                head.position.y = 1.95;
+                head.castShadow = true;
+                group.add(head);
+
+                // Visor/Glow Eye bar
+                const visorGeom = new THREE.BoxGeometry(0.4, 0.07, 0.35);
+                const visor = new THREE.Mesh(visorGeom, glowBlueMat);
+                visor.position.set(0, 2.0, 0.18);
+                group.add(visor);
+
+                // Neck Joint
+                const neckGeom = new THREE.CylinderGeometry(0.12, 0.15, 0.25, 16);
+                const neck = new THREE.Mesh(neckGeom, metalMaterial);
+                neck.position.y = 1.75;
+                group.add(neck);
+
+                // Hover Engine Ring (Replaces legs)
+                const engineGeom = new THREE.CylinderGeometry(0.28, 0.18, 0.6, 16);
+                const engine = new THREE.Mesh(engineGeom, metalMaterial);
+                engine.position.y = 0.25;
+                group.add(engine);
+
+                // Floating Jet Plume (emerald glow)
+                const plumeGeom = new THREE.ConeGeometry(0.15, 0.5, 16);
+                plumeGeom.rotateX(Math.PI);
+                const plume = new THREE.Mesh(plumeGeom, glowGreenMat);
+                plume.position.y = -0.15;
+                group.add(plume);
+
+                group.position.set(0, 0, 0);
+                scene.add(group);
+                model = group;
+                model.isProcedural = true;
+            }
+
+            // Attempt to load official Soldier GLTF model
+            const loader = new THREE.GLTFLoader();
+            loader.load('https://threejs.org/examples/models/gltf/Soldier.glb',
+                (gltf) => {
+                    model = gltf.scene;
+                    model.scale.set(1.4, 1.4, 1.4);
+                    model.position.set(0, 0, 0);
+                    model.isProcedural = false;
+
+                    model.traverse((node) => {
+                        if (node.isMesh) {
+                            node.castShadow = true;
+                            node.receiveShadow = true;
+                            // Add cybernetic styling to materials
+                            node.material.roughness = 0.35;
+                            node.material.metalness = 0.6;
+                        }
+                    });
+
+                    // Setup animation mixer for Soldier
+                    mixer = new THREE.AnimationMixer(model);
+                    const clips = gltf.animations;
+                    if (clips && clips.length > 0) {
+                        // Play the default idle state
+                        const idleClip = THREE.AnimationClip.findByName(clips, 'Idle') || clips[0];
+                        const action = mixer.clipAction(idleClip);
+                        action.play();
+                    }
+
+                    scene.add(model);
+                    hideLoader();
+                    console.log('Successfully loaded GLTF Character model');
+                },
+                undefined,
+                (error) => {
+                    console.warn('GLTF loading failed or CORS restriction active. Activating procedural cyborg fallback.', error);
+                    createProceduralCharacter();
+                    hideLoader();
+                }
+            );
+
+            // Hide loader screen
+            function hideLoader() {
+                const loaderEl = document.getElementById('loader');
+                loaderEl.classList.add('opacity-0');
+                setTimeout(() => {
+                    loaderEl.style.display = 'none';
+                }, 700);
+            }
+
+            // --- Mouse Cursor Parallax Setup ---
+            let mouseX = 0;
+            let mouseY = 0;
+
+            window.addEventListener('mousemove', (e) => {
+                // Normalize coordinates between -1 and 1
+                mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+                mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+            });
+
+            // --- GSAP ScrollTrigger Camera Timelines ---
+            const scrollTimeline = gsap.timeline({
+                scrollTrigger: {
+                    trigger: "#scroll-container",
+                    start: "top top",
+                    end: "bottom bottom",
+                    scrub: 1.5,
+                    invalidateOnRefresh: true
+                }
+            });
+
+            // Set up responsive tween steps using function-based values
+            scrollTimeline
+                // Transition to Skills
+                .to(scrollCam, {
+                    x: () => config.scrollCam[1].x,
+                    y: () => config.scrollCam[1].y,
+                    z: () => config.scrollCam[1].z,
+                    ease: "power2.inOut"
+                })
+                .to(scrollTarget, {
+                    x: () => config.scrollTarget[1].x,
+                    y: () => config.scrollTarget[1].y,
+                    z: () => config.scrollTarget[1].z,
+                    ease: "power2.inOut"
+                }, "<")
+
+                // Transition to Projects
+                .to(scrollCam, {
+                    x: () => config.scrollCam[2].x,
+                    y: () => config.scrollCam[2].y,
+                    z: () => config.scrollCam[2].z,
+                    ease: "power2.inOut"
+                })
+                .to(scrollTarget, {
+                    x: () => config.scrollTarget[2].x,
+                    y: () => config.scrollTarget[2].y,
+                    z: () => config.scrollTarget[2].z,
+                    ease: "power2.inOut"
+                }, "<")
+
+                // Transition to Contact
+                .to(scrollCam, {
+                    x: () => config.scrollCam[3].x,
+                    y: () => config.scrollCam[3].y,
+                    z: () => config.scrollCam[3].z,
+                    ease: "power2.inOut"
+                })
+                .to(scrollTarget, {
+                    x: () => config.scrollTarget[3].x,
+                    y: () => config.scrollTarget[3].y,
+                    z: () => config.scrollTarget[3].z,
+                    ease: "power2.inOut"
+                }, "<");
+
+            // --- HTML Section UI Reveals ---
+            // Fade in Skills Cards
+            gsap.from("#skills .glass-card", {
+                scrollTrigger: {
+                    trigger: "#skills",
+                    start: "top 70%",
+                    toggleActions: "play none none reverse"
+                },
+                opacity: 0,
+                y: 50,
+                stagger: 0.15,
+                duration: 1.0,
+                ease: "power3.out"
+            });
+
+            // Fade in Projects Cards
+            gsap.from("#projects .glass-card", {
+                scrollTrigger: {
+                    trigger: "#projects",
+                    start: "top 70%",
+                    toggleActions: "play none none reverse"
+                },
+                opacity: 0,
+                y: 50,
+                stagger: 0.2,
+                duration: 1.0,
+                ease: "power3.out"
+            });
+
+            // Fade in Contact content
+            gsap.from("#contact .z-10 > *", {
+                scrollTrigger: {
+                    trigger: "#contact",
+                    start: "top 75%",
+                    toggleActions: "play none none reverse"
+                },
+                opacity: 0,
+                y: 30,
+                stagger: 0.1,
+                duration: 0.8,
+                ease: "power2.out"
+            });
+
+            // --- Render Loop (Pristine 60fps) ---
+            const currentTarget = new THREE.Vector3();
+
+            function animate() {
+                requestAnimationFrame(animate);
+
+                const time = clock.getElapsedTime();
+                const delta = clock.getDelta();
+
+                // 1. Model idle floats and slow rotation
+                if (model) {
+                    if (model.isProcedural) {
+                        // Vertical floating sine wave
+                        model.position.y = Math.sin(time * 1.5) * 0.12;
+                        model.rotation.y = time * 0.22;
+
+                        // Animate glowing thruster flame flicker
+                        const plume = model.children.find(child => child.geometry && child.geometry.type === 'ConeGeometry' && child.position.y < 0);
+                        if (plume) {
+                            plume.scale.set(
+                                1.0 + Math.sin(time * 24) * 0.1,
+                                1.0 + Math.cos(time * 18) * 0.15,
+                                1.0 + Math.sin(time * 24) * 0.1
+                            );
+                        }
+                    } else {
+                        // Standard floating for GLTF mesh
+                        model.position.y = Math.sin(time * 1.2) * 0.08;
+                        model.rotation.y = time * 0.12;
+
+                        // Update skeleton animations
+                        if (mixer) mixer.update(delta);
+                    }
+                }
+
+                // 2. Slow particle nebula rotation
+                if (particleSystem) {
+                    particleSystem.rotation.y = time * 0.025;
+                    particleSystem.rotation.x = Math.sin(time * 0.04) * 0.06;
+                }
+
+                // 3. Smooth Camera Parallax Lerping
+                // Combine GSAP scroll positions with mouse offsets
+                const targetCamX = scrollCam.x + mouseX * 0.45;
+                const targetCamY = scrollCam.y - mouseY * 0.45;
+                const targetCamZ = scrollCam.z;
+
+                camera.position.x += (targetCamX - camera.position.x) * 0.06;
+                camera.position.y += (targetCamY - camera.position.y) * 0.06;
+                camera.position.z += (targetCamZ - camera.position.z) * 0.06;
+
+                // Smoothly target standard and parallax lookAt
+                currentTarget.x += (scrollTarget.x - currentTarget.x) * 0.06;
+                currentTarget.y += (scrollTarget.y - currentTarget.y) * 0.06;
+                currentTarget.z += (scrollTarget.z - currentTarget.z) * 0.06;
+
+                camera.lookAt(currentTarget);
+
+                // Render the scene
+                renderer.render(scene, camera);
+            }
+
+            // Start animation frame loop
+            animate();
+
+            // --- Window Resize Handling ---
+            window.addEventListener('resize', () => {
+                // Update camera frustum
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+
+                // Update viewport rendering dims
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+                // Re-evaluate configs
+                config = getAdaptiveCamConfig();
+                
+                // Refresh scrolltrigger parameters to recalculate coordinates
+                ScrollTrigger.refresh();
+            });
+        });
+
+        // --- Native Smooth Scrolling helper ---
+        function smoothScroll(event, targetSelector) {
+            event.preventDefault();
+            const element = document.querySelector(targetSelector);
+            if (element) {
+                element.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+                
+                // Push selector to state/URL
+                history.pushState(null, null, targetSelector);
+            }
+        }
+    </script>
+</body>
+</html>
